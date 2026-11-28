@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete CRUD Todo List App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <h1>Todo List Manager</h1>
+
+
+        <div class="list-creator-section">
+            <label for="listSelector"><strong>Select List:</strong></label>
+            <div class="list-controls">
+                <select id="listSelector" onchange="switchList()"></select>
+                <button class="btn btn-primary" onclick="createNewList()">+ Create New List</button>
+                <button class="btn btn-danger-outline" onclick="deleteCurrentList()" title="Delete Current List">Delete List</button>
+            </div>
+        </div>
+
+        <hr>
+        <div class="list-header">
+            <h2 id="currentListTitle">General Tasks</h2>
+            <span id="taskCounter">0 Tasks</span>
+        </div>
+
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Enter a new task...">
+            <button id="addBtn" class="btn btn-success" onclick="addOrUpdateTask()">Add Task</button>
+            <button id="cancelEditBtn" class="btn btn-secondary hidden" onclick="cancelEdit()">Cancel</button>
+        </div>
+
+        <ul id="taskList"></ul>
+        <p id="emptyMessage" class="empty-msg">No tasks in this list yet. Add one above!</p>
+        <div class="reset-section">
+            <button class="btn btn-warning" onclick="resetCurrentList()">Reset Current List</button>
+            <button class="btn btn-dark" onclick="resetAllApp()">Factory Reset (Start Fresh)</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
